@@ -1,4 +1,4 @@
-var CACHE = "invoices-v4";
+var CACHE = "invoices-v6";
 var FILES = ["./", "./index.html", "./style.css", "./script.js", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", function (e) {
