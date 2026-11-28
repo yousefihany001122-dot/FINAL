@@ -1,0 +1,413 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Tahoma, Arial, sans-serif;
+  background-color: #f4f4f8;
+  color: #1e1e28;
+  direction: rtl;
+  line-height: 1.7;
+}
+
+header {
+  background: linear-gradient(135deg, #6d28d9, #9333ea);
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+}
+
+header h1 {
+  font-size: 27px;
+}
+
+header p {
+  opacity: 0.85;
+  font-size: 15px;
+}
+
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 20px 15px 50px;
+}
+
+.section-title {
+  font-size: 21px;
+  margin: 25px 0 15px;
+  padding-right: 12px;
+  border-right: 4px solid #9333ea;
+}
+
+.sub-title {
+  font-size: 17px;
+  margin: 20px 0 10px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#new-invoice,
+#invoice-view,
+#reports {
+  background-color: white;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  margin-top: 25px;
+}
+
+#new-invoice .section-title,
+#invoice-view .section-title,
+#reports .section-title {
+  margin-top: 0;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.field label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1.5px solid #e2e2ec;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 15px;
+  background-color: #fafafc;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: #9333ea;
+}
+
+.item-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 0.8fr auto;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.item-row input {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 11px;
+  border: 1.5px solid #e2e2ec;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  background-color: #fafafc;
+}
+
+.item-row input:focus {
+  outline: none;
+  border-color: #9333ea;
+}
+
+.remove-item {
+  background: none;
+  border: none;
+  color: #ef4444;
+  cursor: pointer;
+  font-size: 18px;
+  font-family: inherit;
+}
+
+#add-item {
+  background: none;
+  border: 1.5px dashed #9333ea;
+  color: #9333ea;
+  border-radius: 10px;
+  padding: 8px 18px;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+#live-totals {
+  display: flex;
+  gap: 25px;
+  margin-top: 18px;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+#live-profit {
+  color: #16a34a;
+}
+
+#live-total {
+  color: #9333ea;
+}
+
+#form-error {
+  color: #ef4444;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+#issue-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #6d28d9, #9333ea);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 13px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+#issue-btn:hover {
+  opacity: 0.92;
+}
+/* كارت الفاتورة */
+#invoice-card {
+  border: 1.5px solid #ececf2;
+  border-radius: 12px;
+  padding: 20px;
+  background-color: #fafafc;
+}
+
+#invoice-card h3 {
+  color: #6d28d9;
+  margin-bottom: 8px;
+}
+
+#invoice-card p {
+  font-size: 14px;
+  color: #5a5a6a;
+}
+
+#invoice-card table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+}
+
+#invoice-card th,
+#invoice-card td {
+  text-align: right;
+  padding: 7px 5px;
+  font-size: 14px;
+  border-bottom: 1px solid #ececf2;
+}
+
+#invoice-card th {
+  color: #9333ea;
+}
+
+.invoice-total-line {
+  font-weight: bold;
+  font-size: 16px;
+  color: #1e1e28;
+  margin-top: 6px;
+}
+
+.invoice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+#send-wa {
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 22px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#download-png {
+  background: linear-gradient(135deg, #6d28d9, #9333ea);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 22px;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+#new-one {
+  background: none;
+  border: 1.5px solid #d8d8e2;
+  border-radius: 10px;
+  padding: 11px 22px;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  color: #5a5a6a;
+}
+
+/* التقارير */
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.report-card {
+  background-color: #faf5ff;
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+}
+
+.report-card p {
+  font-size: 13px;
+  color: #5a5a6a;
+}
+
+.report-card b {
+  color: #6d28d9;
+  font-size: 18px;
+}
+
+.log-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid #f0f0f5;
+  font-size: 14px;
+}
+
+.empty-msg {
+  color: #9a9aad;
+  font-size: 14px;
+}
+
+/* التوست */
+#toast {
+  position: fixed;
+  bottom: -80px;
+  right: 50%;
+  transform: translateX(50%);
+  background-color: #1e1e28;
+  color: white;
+  padding: 12px 26px;
+  border-radius: 30px;
+  font-size: 15px;
+  transition: bottom 0.4s;
+  z-index: 20;
+}
+
+#toast.show {
+  bottom: 30px;
+}
+
+/* موبايل */
+@media (max-width: 600px) {
+  .item-row {
+    grid-template-columns: 1fr 1fr 1fr auto;
+  }
+
+  .item-row .p-name {
+    grid-column: 1 / -1;
+  }
+
+  #live-totals {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .invoice-actions {
+    flex-direction: column;
+  }
+
+  .invoice-actions button {
+    width: 100%;
+  }
+}
+
+/* النسخة الاحتياطية */
+.backup-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+#backup-btn,
+#restore-btn {
+  flex: 1;
+  background: none;
+  border: 1.5px solid #9333ea;
+  color: #9333ea;
+  border-radius: 10px;
+  padding: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#backup-btn:hover,
+#restore-btn:hover {
+  background-color: #faf5ff;
+}
+
+@media (max-width: 600px) {
+  .backup-row {
+    flex-direction: column;
+  }
+}
+
+/* زرار مسح الفاتورة */
+.del-btn {
+  background: #c0392b;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  margin-inline-start: 8px;
+}
+
+/* قايمة اختيار المنتج في الفاتورة */
+.item-row select {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 11px;
+  border: 1.5px solid #e2e2ec;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  background-color: #fafafc;
+}
+
+.item-row select:focus {
+  outline: none;
+  border-color: #9333ea;
+}
+
+#products-list .log-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #e2e2ec;
+}

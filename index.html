@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نظام الفواتير</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#6d28d9">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="الفواتير">
+  <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+
+  <header>
+    <h1>نظام الفواتير</h1>
+    <p>اعمل فاتورتك في ثواني وابعتها واتساب</p>
+  </header>
+
+  <div class="container">
+
+    <div id="new-invoice">
+      <h2 class="section-title">فاتورة جديدة</h2>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="cust-name">اسم العميل</label>
+          <input type="text" id="cust-name" placeholder="اسم العميل">
+        </div>
+        <div class="field">
+          <label for="cust-phone">رقم واتساب العميل</label>
+          <input type="tel" id="cust-phone" placeholder="01xxxxxxxxx">
+        </div>
+        <div class="field">
+          <label for="seller">البائع</label>
+          <select id="seller">
+            <option value="">اختار البائع</option>
+            <option>يوسف</option>
+            <option>أحمد</option>
+            <option>مريم</option>
+          </select>
+        </div>
+      </div>
+
+      <h3 class="sub-title">المنتجات</h3>
+      <div id="items"></div>
+      <button id="add-item" type="button">+ أضف منتج</button>
+
+      <div id="live-totals">
+        <span id="live-total">الإجمالي: 0 جنيه</span>
+        <span id="live-profit">الربح: 0 جنيه</span>
+      </div>
+
+      <p id="form-error"></p>
+      <button id="issue-btn" type="button">إصدار الفاتورة</button>
+    </div>
+
+    <div id="invoice-view" class="hidden">
+      <h2 class="section-title">الفاتورة</h2>
+      <div id="invoice-card"></div>
+      <div class="invoice-actions">
+        <button id="send-wa" type="button">إرسال على واتساب</button>
+        <button id="download-png" type="button">تحميل الفاتورة PNG</button>
+        <button id="new-one" type="button">فاتورة جديدة</button>
+      </div>
+    </div>
+
+    <div id="reports">
+      <h2 class="section-title">التقارير</h2>
+      <div class="report-grid">
+        <div class="report-card"><p>مبيعات اليوم</p><b id="sales-today">0 جنيه</b></div>
+        <div class="report-card"><p>أرباح اليوم</p><b id="profit-today">0 جنيه</b></div>
+        <div class="report-card"><p>مبيعات الشهر</p><b id="sales-month">0 جنيه</b></div>
+        <div class="report-card"><p>أرباح الشهر</p><b id="profit-month">0 جنيه</b></div>
+      </div>
+
+      <h3 class="sub-title">سجل الفواتير</h3>
+      <div id="invoice-log"><p class="empty-msg">مفيش فواتير لسه</p></div>
+
+    </div>
+
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="script.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js").catch(function () {});
+    }
+  </script>
+</body>
+</html>
